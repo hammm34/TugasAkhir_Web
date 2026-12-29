@@ -1,0 +1,163 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Kontak - RuangBaca{% endblock %}
+
+{% block content %}
+
+<style>
+    .contact-header {
+        background: linear-gradient(120deg, #1e3a8a, #3b82f6);
+        color: white;
+        padding: 45px;
+        border-radius: 16px;
+        margin-bottom: 35px;
+    }
+
+    .contact-header h1 {
+        font-size: 35px;
+        margin-bottom: 12px;
+    }
+
+    .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 25px;
+    }
+
+    .contact-info, .contact-form {
+        background: white;
+        padding: 28px;
+        border-radius: 13px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .contact-info h2,
+    .contact-form h2 {
+        color: #1e40af;
+        margin-bottom: 20px;
+    }
+
+    .info-item {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+        line-height: 1.6;
+    }
+
+    .contact-form label {
+        display: block;
+        margin: 15px 0 8px;
+        font-weight: bold;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 7px;
+        font-family: Arial, sans-serif;
+    }
+
+    .contact-form textarea {
+        height: 130px;
+        resize: vertical;
+    }
+
+    .contact-form button {
+        width: 100%;
+        padding: 13px;
+        margin-top: 20px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    .contact-form button:hover {
+        background: #1e40af;
+    }
+
+    @media(max-width:700px) {
+        .contact-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="contact-header">
+    <h1>Hubungi Kami</h1>
+    <p>
+        Punya pertanyaan, saran, atau ingin memberikan masukan?
+        Kami senang mendengar pendapat dari kamu.
+    </p>
+</div>
+
+<div class="contact-container">
+
+    <div class="contact-info">
+
+        <h2>Informasi Kontak</h2>
+
+        <div class="info-item">
+            <strong>📧 Email</strong>
+            <p>ruangbaca@gmail.com</p>
+        </div>
+
+        <div class="info-item">
+            <strong>🌐 Website</strong>
+            <p>www.ruangbaca.com</p>
+        </div>
+
+        <div class="info-item">
+            <strong>📚 Layanan</strong>
+            <p>Informasi dan berbagi artikel.</p>
+        </div>
+
+        <div class="info-item">
+            <strong>💬 Pesan</strong>
+            <p>Kami terbuka terhadap kritik dan saran.</p>
+        </div>
+
+    </div>
+
+    <div class="contact-form">
+
+        <h2>Kirim Pesan</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Nama Lengkap</label>
+            <input
+                type="text"
+                name="name"
+                placeholder="Masukkan nama kamu"
+                required
+            >
+
+            <label>Email</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="Masukkan email kamu"
+                required
+            >
+
+            <label>Pesan</label>
+            <textarea
+                name="message"
+                placeholder="Tuliskan pesan kamu..."
+                required
+            ></textarea>
+
+            <button type="submit">Kirim Pesan</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
