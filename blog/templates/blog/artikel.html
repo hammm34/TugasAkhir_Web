@@ -1,0 +1,142 @@
+
+{% extends 'blog/base.html' %}
+
+{% block title %}Artikel - RuangBaca{% endblock %}
+
+{% block content %}
+
+<style>
+    .artikel-header {
+        background: linear-gradient(120deg,#1e3a8a,#3b82f6);
+        color: white;
+        padding: 40px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+    }
+
+    .artikel-header h1 {
+        font-size: 34px;
+        margin-bottom: 12px;
+    }
+
+    .search-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .search-box input {
+        flex: 1;
+        padding: 13px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    .search-box button {
+        padding: 13px 22px;
+        border: none;
+        background: #2563eb;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .artikel-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+        gap: 22px;
+    }
+
+    .artikel-card {
+        background: white;
+        padding: 23px;
+        border-radius: 13px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .artikel-card h2 {
+        color: #1e40af;
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+
+    .artikel-card p {
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    .artikel-card a {
+        display: inline-block;
+        margin-top: 15px;
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    @media(max-width:600px) {
+        .search-box {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="artikel-header">
+    <h1>Jelajahi Artikel</h1>
+    <p>
+        Temukan berbagai bacaan menarik dan informasi
+        terbaru hanya di RuangBaca.
+    </p>
+</div>
+
+<form method="GET" class="search-box">
+    <input
+        type="text"
+        name="q"
+        placeholder="Cari artikel..."
+        value="{{ request.GET.q }}"
+    >
+    <button type="submit">Cari Artikel</button>
+</form>
+
+<h2 style="margin-bottom:10px;">Semua Artikel</h2>
+
+<p style="color:#64748b;margin-bottom:25px;">
+    Berikut adalah kumpulan artikel yang tersedia.
+</p>
+
+<div class="artikel-grid">
+
+    {% for post in artikel %}
+
+    <div class="artikel-card">
+
+        <h2>{{ post.title }}</h2>
+
+        <p>{{ post.content|truncatewords:30 }}</p>
+
+        <p style="margin-top:12px;font-size:13px;">
+            Kategori: {{ post.category }}
+        </p>
+
+        <a href="/artikel/{{ post.slug }}/">
+            Baca Selengkapnya →
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <div class="artikel-card">
+        <h2>Belum Ada Artikel</h2>
+        <p>
+            Saat ini belum ada artikel yang tersedia.
+            Silakan kembali lagi nanti untuk membaca
+            berbagai informasi menarik.
+        </p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
