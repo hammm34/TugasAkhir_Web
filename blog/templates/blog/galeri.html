@@ -1,0 +1,374 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Galeri - RuangBaca{% endblock %}
+
+{% block content %}
+
+<style>
+    .gallery-page {
+        background: #f8fafc;
+        padding-bottom: 70px;
+    }
+
+    .gallery-hero {
+        background: linear-gradient(135deg, #172554, #2563eb, #60a5fa);
+        padding: 75px 20px;
+        text-align: center;
+        color: #ffffff;
+    }
+
+    .gallery-hero h1 {
+        font-size: 38px;
+        margin: 0 0 15px;
+    }
+
+    .gallery-hero p {
+        max-width: 650px;
+        margin: 0 auto;
+        line-height: 1.8;
+        color: #e0ecff;
+    }
+
+    .gallery-container {
+        max-width: 1150px;
+        margin: 50px auto;
+        padding: 0 22px;
+    }
+
+    .gallery-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .gallery-heading h2 {
+        font-size: 28px;
+        color: #172554;
+        margin: 0 0 10px;
+    }
+
+    .gallery-heading p {
+        color: #64748b;
+        margin: 0;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 28px;
+    }
+
+    .gallery-card {
+        background: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, 0.07);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .gallery-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.13);
+    }
+
+    .gallery-image-wrapper {
+        overflow: hidden;
+        position: relative;
+        background: #e2e8f0;
+        height: 240px;
+    }
+
+    .gallery-trigger {
+        all: unset;
+        cursor: pointer;
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .gallery-trigger:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: -3px;
+    }
+
+    .gallery-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+    }
+
+    .gallery-card:hover .gallery-image {
+        transform: scale(1.04);
+    }
+
+    .gallery-placeholder {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #64748b;
+        font-size: 14px;
+        padding: 16px;
+        text-align: center;
+    }
+
+    .gallery-info {
+        padding: 22px;
+        flex: 1;
+    }
+
+    .gallery-info h3 {
+        color: #1e293b;
+        font-size: 20px;
+        margin: 0 0 10px;
+    }
+
+    .gallery-info p {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .gallery-label {
+        display: inline-block;
+        background: #eff6ff;
+        color: #2563eb;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .gallery-empty {
+        text-align: center;
+        background: #ffffff;
+        padding: 50px 20px;
+        border-radius: 15px;
+        color: #64748b;
+        grid-column: 1 / -1;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.85);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        z-index: 9999;
+    }
+
+    .lightbox.is-open {
+        display: flex;
+    }
+
+    .lightbox-content {
+        max-width: 900px;
+        width: 100%;
+        background: #0f172a;
+        border-radius: 16px;
+        overflow: hidden;
+        color: #f8fafc;
+        position: relative;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-img {
+        width: 100%;
+        max-height: 70vh;
+        object-fit: contain;
+        background: #020617;
+        display: block;
+    }
+
+    .lightbox-caption {
+        padding: 18px 22px;
+    }
+
+    .lightbox-caption h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+    }
+
+    .lightbox-caption p {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 38px;
+        height: 38px;
+        border: none;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.8);
+        color: #ffffff;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+        .gallery-hero h1 {
+            font-size: 29px;
+        }
+
+        .gallery-hero {
+            padding: 55px 18px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .gallery-card,
+        .gallery-image {
+            transition: none;
+        }
+    }
+</style>
+
+<div class="gallery-page">
+
+    <section class="gallery-hero">
+        <h1>Galeri RuangBaca</h1>
+        <p>
+            Jelajahi berbagai dokumentasi, aktivitas, dan momen
+            menarik seputar pendidikan, pengetahuan, dan teknologi.
+        </p>
+    </section>
+
+    <div class="gallery-container">
+
+        <div class="gallery-heading">
+            <h2>Dokumentasi Kami</h2>
+            <p>
+                Kumpulan momen dan inspirasi yang tersimpan di RuangBaca.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+
+            {% for item in gambar %}
+            {% with desc=item.description|default:"Dokumentasi kegiatan dan informasi dari RuangBaca." %}
+
+            <article class="gallery-card">
+
+                <div class="gallery-image-wrapper">
+                    {% if item.image %}
+                    <button
+                        type="button"
+                        class="gallery-trigger"
+                        data-src="{{ item.image.url }}"
+                        data-title="{{ item.title }}"
+                        data-desc="{{ desc }}"
+                        aria-label="Lihat gambar {{ item.title }}">
+                        <img
+                            src="{{ item.image.url }}"
+                            alt="{{ item.title }}"
+                            class="gallery-image"
+                            loading="lazy"
+                            decoding="async">
+                    </button>
+                    {% else %}
+                    <div class="gallery-placeholder">Gambar belum tersedia</div>
+                    {% endif %}
+                </div>
+
+                <div class="gallery-info">
+                    <span class="gallery-label">Galeri RuangBaca</span>
+
+                    <h3>{{ item.title }}</h3>
+
+                    <p>{{ desc }}</p>
+                </div>
+
+            </article>
+
+            {% endwith %}
+            {% empty %}
+
+            <div class="gallery-empty">
+                <h3>Galeri Belum Tersedia</h3>
+                <p>Silakan tambahkan foto melalui halaman Django Admin.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+
+<div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-content">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup pratinjau">&times;</button>
+        <img src="" alt="" class="lightbox-img" id="lightboxImg">
+        <div class="lightbox-caption">
+            <h3 id="lightboxTitle"></h3>
+            <p id="lightboxDesc"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const lightbox = document.getElementById('galleryLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxDesc = document.getElementById('lightboxDesc');
+        const closeBtn = document.getElementById('lightboxClose');
+        let lastFocused = null;
+
+        function openLightbox(trigger) {
+            lastFocused = trigger;
+            const src = trigger.getAttribute('data-src');
+            const title = trigger.getAttribute('data-title') || '';
+            const desc = trigger.getAttribute('data-desc') || '';
+
+            lightboxImg.src = src;
+            lightboxImg.alt = title;
+            lightboxTitle.textContent = title;
+            lightboxDesc.textContent = desc;
+
+            lightbox.classList.add('is-open');
+            closeBtn.focus();
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('is-open');
+            lightboxImg.src = '';
+            if (lastFocused) {
+                lastFocused.focus();
+                lastFocused = null;
+            }
+        }
+
+        document.querySelectorAll('.gallery-trigger').forEach((btn) => {
+            btn.addEventListener('click', () => openLightbox(btn));
+        });
+
+        closeBtn.addEventListener('click', closeLightbox);
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+                closeLightbox();
+            }
+        });
+    })();
+</script>
+
+{% endblock %}
