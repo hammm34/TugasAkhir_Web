@@ -1,0 +1,187 @@
+
+{% extends 'blog/base.html' %}
+
+{% block title %}Beranda - RuangBaca{% endblock %}
+
+{% block content %}
+
+<style>
+    .hero {
+        background: linear-gradient(120deg, #1e3a8a, #3b82f6);
+        color: white;
+        padding: 65px 45px;
+        border-radius: 18px;
+        margin-bottom: 45px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+        margin-bottom: 18px;
+    }
+
+    .hero p {
+        font-size: 17px;
+        line-height: 1.7;
+        max-width: 600px;
+        margin-bottom: 25px;
+    }
+
+    .btn-hero {
+        display: inline-block;
+        background: white;
+        color: #2563eb;
+        padding: 12px 25px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    .section-title {
+        margin-bottom: 10px;
+        font-size: 27px;
+    }
+
+    .subtitle {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .article-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 22px;
+    }
+
+    .article-card {
+        background: white;
+        padding: 23px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .article-card h3 {
+        margin-bottom: 12px;
+        color: #1e40af;
+    }
+
+    .article-card p {
+        color: #64748b;
+        line-height: 1.6;
+    }
+
+    .info-section {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        margin-top: 40px;
+        line-height: 1.8;
+    }
+
+    @media(max-width:600px) {
+        .hero {
+            padding: 35px 22px;
+        }
+
+        .hero h1 {
+            font-size: 29px;
+        }
+    }
+</style>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <h1>Selamat Datang di RuangBaca!</h1>
+
+    <p>
+        Temukan berbagai informasi, cerita, dan pengetahuan menarik
+        yang dapat menambah wawasanmu. Mulai membaca dan temukan
+        hal baru setiap harinya bersama RuangBaca.
+    </p>
+
+    <a href="/artikel/" class="btn-hero">
+        Jelajahi Artikel →
+    </a>
+</section>
+
+<!-- ARTIKEL TERBARU -->
+<h2 class="section-title">Artikel Terbaru</h2>
+
+<p class="subtitle">
+    Beberapa informasi menarik yang bisa kamu baca.
+</p>
+
+<div class="article-container">
+
+    {% for post in artikel %}
+    <div class="article-card">
+
+        <h3>{{ post.title }}</h3>
+
+        <p>{{ post.content|truncatewords:25 }}</p>
+
+        <p style="margin-top:15px;font-size:13px;">
+            Kategori: {{ post.category }}
+        </p>
+
+    </div>
+
+    {% empty %}
+
+    <div class="article-card">
+        <h3>Belum Ada Artikel</h3>
+        <p>
+            Saat ini belum ada artikel yang diterbitkan.
+            Nantikan berbagai informasi menarik dari RuangBaca.
+        </p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- TENTANG WEBSITE -->
+<div class="info-section">
+
+    <h2>Kenali RuangBaca</h2>
+
+    <p>
+        RuangBaca merupakan website berbagi informasi yang
+        menyediakan berbagai artikel dari beragam topik.
+        Website ini dibuat agar pembaca dapat memperoleh
+        informasi dan pengetahuan dengan mudah melalui internet.
+    </p>
+
+    <p>
+        Kami percaya bahwa membaca merupakan salah satu cara
+        sederhana untuk terus belajar dan mengembangkan diri.
+    </p>
+
+</div>
+
+<!-- KATEGORI -->
+<div style="margin-top:40px;">
+
+    <h2 class="section-title">Mengapa RuangBaca?</h2>
+
+    <div class="article-container">
+
+        <div class="article-card">
+            <h3>📚 Informasi</h3>
+            <p>Berbagai informasi menarik untuk menambah wawasan.</p>
+        </div>
+
+        <div class="article-card">
+            <h3>💡 Pengetahuan</h3>
+            <p>Temukan ide dan pengetahuan baru dari setiap bacaan.</p>
+        </div>
+
+        <div class="article-card">
+            <h3>🌐 Mudah Diakses</h3>
+            <p>Baca artikel kapan saja melalui perangkat yang kamu gunakan.</p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

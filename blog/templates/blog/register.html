@@ -1,0 +1,135 @@
+
+{% extends 'blog/base.html' %}
+
+{% block content %}
+
+<style>
+.auth-section {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    background: #f1f5f9;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 38px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.08);
+}
+
+.auth-card h1 {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 28px;
+}
+
+.auth-card label {
+    display: block;
+    font-weight: 600;
+    margin: 15px 0 7px;
+    color: #334155;
+}
+
+.auth-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.auth-card input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.auth-card button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 24px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-card button:hover {
+    background: #1d4ed8;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 22px;
+    color: #64748b;
+}
+
+.auth-footer a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.helptext {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.errorlist {
+    color: #dc2626;
+    font-size: 13px;
+}
+</style>
+
+<div class="auth-section">
+    <div class="auth-card">
+
+        <h1>Buat Akun</h1>
+        <p class="auth-subtitle">
+            Bergabunglah bersama RuangBaca dan temukan berbagai informasi menarik.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <label>{{ field.label }}</label>
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="helptext">{{ field.help_text|safe }}</small>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p style="color: red; font-size: 13px;">{{ error }}</p>
+                {% endfor %}
+            {% endfor %}
+
+            <button type="submit">Daftar Sekarang</button>
+        </form>
+
+        <div class="auth-footer">
+            Sudah punya akun?
+            <a href="{% url 'login' %}">Login di sini</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
